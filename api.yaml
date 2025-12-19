@@ -1,0 +1,200 @@
+openapi: 3.0.3
+info:
+  title: CRM API
+  description: API для CRM-системы с виджетом обратной связи
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8000/api
+    description: Локальный сервер
+
+paths:
+  /tickets:
+    post:
+      summary: Создание заявки
+      description: Создаёт новую заявку от клиента
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - email
+                - subject
+                - message
+              properties:
+                name:
+                  type: string
+                  example: Иван
+                email:
+                  type: string
+                  format: email
+                  example: ivan@example.com
+                phone:
+                  type: string
+                  example: "+79991234567"
+                subject:
+                  type: string
+                  example: Вопрос по заказу
+                message:
+                  type: string
+                  example: Здравствуйте, когда будет доставка?
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                phone:
+                  type: string
+                subject:
+                  type: string
+                message:
+                  type: string
+                attachments[]:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+      responses:
+        '201':
+          description: Заявка создана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketResponse'
+        '422':
+          description: Ошибка валидации
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '429':
+          description: Превышен лимит заявок
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Вы уже отправляли заявку за последние 24 часа
+
+  /tickets/statistics:
+    get:
+      summary: Статистика заявок
+      description: Возвращает статистику по заявкам
+      responses:
+        '200':
+          description: Статистика
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: object
+                    properties:
+                      today:
+                        type: integer
+                        example: 5
+                      this_week:
+                        type: integer
+                        example: 20
+                      this_month:
+                        type: integer
+                        example: 85
+                      by_status:
+                        type: object
+                        properties:
+                          new:
+                            type: integer
+                            example: 10
+                          in_progress:
+                            type: integer
+                            example: 5
+                          processed:
+                            type: integer
+                            example: 70
+                      total:
+                        type: integer
+                        example: 85
+
+components:
+  schemas:
+    TicketResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Ваша заявка успешно отправлена
+        data:
+          type: object
+          properties:
+            id:
+              type: integer
+              example: 1
+            subject:
+              type: string
+              example: Вопрос по заказу
+            message:
+              type: string
+              example: Здравствуйте
+            status:
+              type: string
+              enum: [new, in_progress, processed]
+              example: new
+            created_at:
+              type: string
+              format: date-time
+              example: "2025-12-19T10:00:00+00:00"
+            customer:
+              type: object
+              properties:
+                id:
+                  type: integer
+                name:
+                  type: string
+                email:
+                  type: string
+                phone:
+                  type: string
+            attachments:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  size:
+                    type: integer
+                  url:
+                    type: string
+
+    ValidationError:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Validation failed
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string

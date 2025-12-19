@@ -1,0 +1,21 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: crm-app
+    ports:
+      - "8080:8000"
+    volumes:
+      - .:/var/www/html
+    environment:
+      - APP_ENV=local
+      - DB_CONNECTION=sqlite
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:alpine
+    container_name: crm-redis
+    ports:
+      - "6379:6379"

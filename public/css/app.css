@@ -1,0 +1,93 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-brand {
+    font-weight: 500;
+}
+
+.card {
+    margin-bottom: 1.25rem;
+}
+
+.badge-new {
+    background-color: #e3f2fd;
+    color: #1976d2;
+}
+
+.badge-in_progress {
+    background-color: #fff3e0;
+    color: #f57c00;
+}
+
+.badge-processed {
+    background-color: #e8f5e9;
+    color: #388e3c;
+}
+
+.table th {
+    font-weight: 500;
+    color: #6c757d;
+    background-color: #f8f9fa;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.filters-bar {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.filters-bar .form-group {
+    margin-bottom: 0;
+}
+
+.widget-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.field-error {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+}
+
+.attachment-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.attachment-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.attachment-list li:last-child {
+    border-bottom: none;
+}
